@@ -123,11 +123,53 @@ verifiedCode|int|审核状态
 }
 ```
 
-2.删除会员   `deleteUser(userID)
+2.删除会员   `deleteUser(userID)`
 
 参数名称|数据类型|备注说明
 ---|---|---
 userID|string|用户ID
 
+返回结果的数据格式
 
+```json
+{
+  "success":true,
+  "msg":"删除成功",
+  "data":
+   [
+      {
+         "id":1,
+      },
+      {
+         "id":2,
+      },
+      {
+         "id":1,
+      },
+   ],
+}
+```
+
+或
+
+```json
+{
+  "success":false,
+  "msg":"删除失败",
+  "data":
+   [
+      {
+         "id":1,
+      },
+      {
+         "id":2,
+      },
+      {
+         "id":1,
+      },
+   ],
+}
+```
+
+2. 编辑会员信息   `editUser(userID,data[])`
 

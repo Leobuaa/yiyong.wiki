@@ -8,7 +8,7 @@
   {
     "username": "Hello",
     "password": "World"
-  }
+  },
 }
 ```
 
@@ -28,12 +28,12 @@
       "id": "B",
       "gender": "女"
     }
-  ]
+  ],
 }
 ```
 
 #### 登录
-1. 管理员登录 `login(username, password)`
+1.管理员登录 `login(username, password)`
 
 参数名称|数据类型|备注说明
 ---|---|---
@@ -46,7 +46,6 @@ password|string|管理员密码
 {
   "success": true,
   "msg": "登录成功",
-  "data": ""
 }
 ```
 
@@ -59,13 +58,18 @@ password|string|管理员密码
   "data":
   {
     "errorCode": "1",
-    "errorMsg": "您输入的用户名或密码错误"
-  }
+    "errorMsg": "您输入的用户名或密码错误",
+  },
 }
 ```
 
 #### 管理产品类别
-1. 获取产品类别 `getProductCategory()`
+1.获取产品类别 `getProductCategory(page = 1, size = 10)`
+
+参数名称|数据类型|备注说明
+---|---|---
+page|int|特定页码的产品类别，默认值为1
+size|int|每一页显示产品类别的数量，默认值为10
 
 返回结果的数据格式
 
@@ -77,18 +81,18 @@ password|string|管理员密码
   [
     {
       "id": "1",
-      "name": "用友U8"
+      "name": "用友U8",
     },
     {
       "id": "2",
-      "name": "用友T+"
+      "name": "用友T+",
     },
     {
       "id": "3",
-      "name": "资产管理系统"
+      "name": "资产管理系统",
     },
     
-  ]
+  ],
 }
 ```
 
@@ -98,11 +102,10 @@ password|string|管理员密码
 {
   "success": false,
   "msg": "获取产品类别失败",
-  "data": ""
 }
 ```
 
-2. 添加产品类别 `addProductCategory(name)`
+2.添加产品类别 `addProductCategory(name)`
 
 参数名称|数据类型|备注说明
 ---|---|---
@@ -114,7 +117,6 @@ name|string|产品类别的名字
 {
   "success": true,
   "msg": "添加产品类别成功",
-  "data": ""
 }
 ```
 
@@ -124,8 +126,545 @@ name|string|产品类别的名字
 {
   "success": false,
   "msg": "添加产品类别失败",
-  "data": ""
 }
 ```
 
-3. 删除产品类别
+3.删除产品类别 `deleteProductCategory(id)`
+
+参数名称|数据类型|备注说明
+---|---|---
+id|int|产品类别的id
+
+返回结果的数据格式
+
+```json
+{
+  "success": true,
+  "msg": "删除产品类别及改产品类别下的产品版本成功",
+}
+```
+
+或
+
+```json
+{
+  "success": false,
+  "msg": "删除产品类别失败",
+}
+```
+
+4.更新产品类别 `updateProductCategory(id, name)`
+
+参数名称|数据类型|备注说明
+---|---|---
+id|int|产品类别的id
+name|string|产品类别的名字
+
+返回结果的数据格式
+
+```json
+{
+  "success": true,
+  "msg": "更新产品类别成功",
+}
+```
+
+或
+
+```json
+{
+  "success": false,
+  "msg": "更新产品类别失败",
+}
+```
+
+
+#### 管理产品版本
+
+1.获取产品版本 `getProductVersion(categoryId = 0, page = 1, size = 10)`
+
+参数名称|数据类型|备注说明
+---|---|---
+categoryId|int|产品类别的id，默认值为0，当id为0时则返回所有产品类别的产品版本
+page|int|特定页码的产品版本，默认值为1
+size|int|每一页显示产品版本的数量，默认值为10
+
+返回结果的数据格式
+
+```json
+{
+  "success": true,
+  "msg": "获取产品版本成功",
+  "data":
+  [
+    {
+      "id": "1",
+      "category_id": "1",
+      "name": "U812"
+    },
+    {
+      "id": "2",
+      "category_id": "1",
+      "name": "U890"
+    },
+    {
+      "id": "3",
+      "category_id": "1",
+      "name": "U910"
+    },
+    
+  ],
+}
+```
+
+或
+
+```json
+{
+  "success": false,
+  "msg": "获取产品版本失败",
+}
+```
+
+2.添加产品版本 `addProductVersion(categoryId, name)`
+
+参数名称|数据类型|备注说明
+---|---|---
+categoryId|int|产品类别的id
+name|string|产品版本的名字
+
+返回结果的数据格式
+
+```json
+{
+  "success": true,
+  "msg": "添加产品版本成功",
+}
+```
+
+或
+
+```json
+{
+  "success": false,
+  "msg": "添加产品版本失败",
+}
+```
+
+3.删除产品版本 `deleteCategoryVersion(id)`
+
+参数名称|数据类型|备注说明
+---|---|---
+id|int|产品类别的id
+
+返回结果的数据格式
+
+```json
+{
+  "success": true,
+  "msg": "删除产品类别及改产品类别下的产品版本成功",
+}
+```
+
+或
+
+```json
+{
+  "success": false,
+  "msg": "删除产品类别失败",
+}
+```
+
+4.更新产品版本 `updateProductVersion(categoryId, name)`
+
+参数名称|数据类型|备注说明
+---|---|---
+categoryId|int|产品类别的id
+name|string|产品版本的名字
+
+返回结果的数据格式
+
+```json
+{
+  "success": true,
+  "msg": "更新产品版本成功",
+}
+```
+
+或
+
+```json
+{
+  "success": false,
+  "msg": "更新产品版本失败",
+}
+```
+
+
+#### 管理消费类别
+1.获取消费类别 `getConsumptionType(page = 1, size = 10)`
+
+参数名称|数据类型|备注说明
+---|---|---
+page|int|特定页码的消费类别，默认值为1
+size|int|每一页显示消费类别的数量，默认值为10
+
+返回结果的数据格式
+
+```json
+{
+  "success": true,
+  "msg": "获取消费类别成功",
+  "data":
+  [
+    {
+      "id": "1",
+      "name": "软件费用",
+    },
+    {
+      "id": "2",
+      "name": "实施费用",
+    },
+    {
+      "id": "3",
+      "name": "开发费用",
+    },
+    
+  ],
+}
+```
+
+或
+
+```json
+{
+  "success": false,
+  "msg": "获取产品类别失败",
+}
+```
+
+2.添加消费类别 `addConsumptionType(name)`
+
+参数名称|数据类型|备注说明
+---|---|---
+name|string|消费类别的名字
+
+返回结果的数据格式
+
+```json
+{
+  "success": true,
+  "msg": "添加消费类别成功",
+}
+```
+
+或
+
+```json
+{
+  "success": false,
+  "msg": "添加消费类别失败",
+}
+```
+
+3.删除消费类别 `deleteConsumptionType(id)`
+
+参数名称|数据类型|备注说明
+---|---|---
+id|int|消费类别的id
+
+返回结果的数据格式
+
+```json
+{
+  "success": true,
+  "msg": "删除消费类别成功",
+}
+```
+
+或
+
+```json
+{
+  "success": false,
+  "msg": "删除消费类别失败",
+}
+```
+
+4.更新消费类别 `updateConsumptionType(id, name)`
+
+参数名称|数据类型|备注说明
+---|---|---
+id|int|消费类别的id
+name|string|消费类别的名字
+
+返回结果的数据格式
+
+```json
+{
+  "success": true,
+  "msg": "更新消费类别成功",
+}
+```
+
+或
+
+```json
+{
+  "success": false,
+  "msg": "更新消费类别失败",
+}
+```
+
+
+#### 管理礼品
+1.获取礼品 `getPresent(page = 1, size = 10)`
+
+参数名称|数据类型|备注说明
+---|---|---
+page|int|特定页码的礼品，默认值为1
+size|int|每一页显示礼品的数量，默认值为10
+
+返回结果的数据格式
+
+```json
+{
+  "success": true,
+  "msg": "获取礼品成功",
+  "data":
+  [
+    {
+      "id": "1",
+      "name": "雨伞",
+      "pictureUrl": "images.com/images/01",
+      "description": "雨伞一把，送给敌人最好的礼物。你若不举，便是晴天。",
+      "credit": "10",
+    },
+    {
+      "id": "2",
+      "name": "水杯",
+      "pictureUrl": "",
+      "description": "",
+      "credit": "",
+    },
+    {
+      "id": "3",
+      "name": "代金券",
+      "pictureUrl": "",
+      "description": "",
+      "credit": "",
+    },
+    
+  ],
+}
+```
+
+或
+
+```json
+{
+  "success": false,
+  "msg": "获取礼品失败",
+}
+```
+
+2.添加礼品 `addPresent(name, pictureUrl, description, credit)`
+
+参数名称|数据类型|备注说明
+---|---|---
+name|string|礼品的名字
+pictureUrl|string|礼品的图片地址
+description|string|礼品的简介描述
+credit|int|兑换该礼品所需积分
+
+返回结果的数据格式
+
+```json
+{
+  "success": true,
+  "msg": "添加礼品成功",
+}
+```
+
+或
+
+```json
+{
+  "success": false,
+  "msg": "添加礼品失败",
+}
+```
+
+3.删除礼品 `deletePresent(id)`
+
+参数名称|数据类型|备注说明
+---|---|---
+id|int|礼品的id
+
+返回结果的数据格式
+
+```json
+{
+  "success": true,
+  "msg": "删除礼品成功",
+}
+```
+
+或
+
+```json
+{
+  "success": false,
+  "msg": "删除礼品失败",
+}
+```
+
+4.更新礼品 `updatePresent(id, name, pictureUrl, description, credit)`
+
+参数名称|数据类型|备注说明
+---|---|---
+id|int|礼品的id
+name|string|礼品的名字
+pictureUrl|string|礼品的图片地址
+description|string|礼品的简介描述
+credit|int|兑换该礼品所需积分
+
+返回结果的数据格式
+
+```json
+{
+  "success": true,
+  "msg": "更新礼品成功",
+}
+```
+
+或
+
+```json
+{
+  "success": false,
+  "msg": "更新礼品失败",
+}
+```
+
+#### 管理兑换规则
+1.获取兑换规则 `getRule(page = 1, size = 10)`
+
+参数名称|数据类型|备注说明
+---|---|---
+page|int|特定页码的兑换规则，默认值为1
+size|int|每一页显示兑换规则的数量，默认值为10
+
+返回结果的数据格式
+
+```json
+{
+  "success": true,
+  "msg": "获取兑换规则成功",
+  "data":
+  [
+    {
+      "id": "1",
+      "name": "积分兑换规则",
+      "content": "1000元开发费可兑换1积分",
+    },
+    {
+      "id": "2",
+      "name": "",
+      "content": "",
+    },
+    {
+      "id": "3",
+      "name": "",
+      "content": "",
+    },
+    
+  ],
+}
+```
+
+或
+
+```json
+{
+  "success": false,
+  "msg": "获取积分兑换规则失败",
+}
+```
+
+2.添加积分兑换规则 `addRule(name, content)`
+
+参数名称|数据类型|备注说明
+---|---|---
+name|string|积分兑换规则的名字
+content|string|积分兑换规则的内容
+
+返回结果的数据格式
+
+```json
+{
+  "success": true,
+  "msg": "添加积分兑换规则成功",
+}
+```
+
+或
+
+```json
+{
+  "success": false,
+  "msg": "添加积分兑换规则失败",
+}
+```
+
+3.删除积分兑换规则 `deleteRule(id)`
+
+参数名称|数据类型|备注说明
+---|---|---
+id|int|积分兑换规则的id
+
+返回结果的数据格式
+
+```json
+{
+  "success": true,
+  "msg": "删除积分兑换规则成功",
+}
+```
+
+或
+
+```json
+{
+  "success": false,
+  "msg": "删除积分兑换规则失败",
+}
+```
+
+4.更新积分兑换规则 `updateRule(id, name, content)`
+
+参数名称|数据类型|备注说明
+---|---|---
+id|int|积分兑换规则的id
+name|string|积分兑换规则的名字
+content|string|积分兑换规则的内容
+
+
+返回结果的数据格式
+
+```json
+{
+  "success": true,
+  "msg": "更新积分兑换规则成功",
+}
+```
+
+或
+
+```json
+{
+  "success": false,
+  "msg": "更新积分兑换规则失败",
+}
+```
+

@@ -668,3 +668,154 @@ content|string|积分兑换规则的内容
 }
 ```
 
+
+#### 管理积分兑换记录
+1.获取积分兑换记录 `getCreditExchange(page = 1, size = 10)`
+
+参数名称|数据类型|备注说明
+---|---|---
+page|int|特定页码的积分兑换记录，默认值为1
+size|int|每一页显示积分兑换记录的数量，默认值为10
+
+返回结果的数据格式
+
+```json
+{
+  "success": true,
+  "msg": "获取积分兑换记录成功",
+  "data":
+  [
+    {
+      "id": "1",
+      "userId": "1",
+      "productCategory": "用友U8",
+      "productVersion": "U820",
+      "consumptionType": "软件费用",
+      "managerName": "张全蛋",
+      "credit": "10",
+      "money": "10000",
+      "availability": "1",
+      "exchangeTime": "2015/04/21 15:43:25",
+    },
+    {
+      "id": "2",
+      "userId": "",
+      "productCategory": "",
+      "productVersion": "",
+      "consumptionType": "",
+      "managerName": "",
+      "credit": "",
+      "availability": "",
+      "exchangeTime": "2015/04/21 15:43:25",
+    },
+    {
+      "id": "3",
+      "userId": "",
+      "productCategory": "",
+      "productVersion": "",
+      "consumptionType": "",
+      "managerName": "",
+      "credit": "",
+      "availability": "",
+      "exchangeTime": "2015/04/21 15:43:25",
+    },
+    
+  ],
+}
+```
+
+或
+
+```json
+{
+  "success": false,
+  "msg": "获取积分兑换记录失败",
+}
+```
+
+
+2.删除积分兑换记录(将其标记为无效, 扣除用户的积分) `deleteCreditExchange(id)`
+
+参数名称|数据类型|备注说明
+---|---|---
+id|int|积分兑换记录的id
+
+返回结果的数据格式
+
+```json
+{
+  "success": true,
+  "msg": "删除积分兑换记录成功",
+}
+```
+
+或
+
+```json
+{
+  "success": false,
+  "msg": "删除积分兑换记录失败",
+}
+```
+
+
+#### 管理积分使用记录
+
+1.获取积分兑换记录 `getCreditUsage(page = 1, size = 10)`
+
+参数名称|数据类型|备注说明
+---|---|---
+page|int|特定页码的积分使用记录，默认值为1
+size|int|每一页显示积分使用记录的数量，默认值为10
+
+返回结果的数据格式
+
+```json
+{
+  "success": true,
+  "msg": "获取积分使用记录成功",
+  "data":
+  [
+    {
+      "id": "1",
+      "userId": "1",
+      "presentId": "1",
+      "name": "雨伞",
+      "pictureUrl": "images.com/images/01",
+      "description": "雨伞一把，送给敌人最好的礼物。你若不举，便是晴天。",
+      "credit": "10",
+      "useTime": "2015/04/21 16:30:30",
+    },
+    {
+      "id": "2",
+      "userId": "2",
+      "presentId": "1",
+      "name": "雨伞",
+      "pictureUrl": "images.com/images/01",
+      "description": "雨伞一把，送给敌人最好的礼物。你若不举，便是晴天。",
+      "credit": "10",
+      "useTime": "2015/04/21 16:30:30",
+    },
+    {
+      "id": "3",
+      "userId": "2",
+      "presentId": "1",
+      "name": "雨伞",
+      "pictureUrl": "images.com/images/01",
+      "description": "雨伞一把，送给敌人最好的礼物。你若不举，便是晴天。",
+      "credit": "10",
+      "useTime": "2015/04/21 16:30:30",
+    },
+    
+  ],
+}
+```
+
+或
+
+```json
+{
+  "success": false,
+  "msg": "获取积分使用记录失败",
+}
+```

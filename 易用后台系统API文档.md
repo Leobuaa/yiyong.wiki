@@ -63,6 +63,27 @@ password|string|管理员密码
 }
 ```
 
+2.判断是否登录 `isLogin()`
+
+返回结果的数据格式
+
+```json
+{
+  "success": true,
+  "msg": "该用户已经登录成功",
+}
+```
+
+或
+
+```json
+{
+  "success": false,
+  "msg": "该用户尚未登录，请到登录页面进行登录操作",
+}
+```
+
+
 #### 管理产品类别
 1.获取产品类别 `getProductCategory(page = 1, size = 10)`
 

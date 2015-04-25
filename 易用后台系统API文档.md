@@ -45,7 +45,7 @@ password|string|管理员密码
 ```json
 {
   "success": true,
-  "msg": "登录成功",
+  "msg": "登录管理员成功",
 }
 ```
 
@@ -54,7 +54,7 @@ password|string|管理员密码
 ```json
 {
   "success": false,
-  "msg": "登录失败",
+  "msg": "登录管理员失败",
   "data":
   {
     "errorCode": "1",
@@ -70,7 +70,10 @@ password|string|管理员密码
 ```json
 {
   "success": true,
-  "msg": "该用户已经登录成功",
+  "msg": "管理员已经登录",
+  "data": {
+    "username": "admin",
+  }
 }
 ```
 
@@ -79,7 +82,7 @@ password|string|管理员密码
 ```json
 {
   "success": false,
-  "msg": "该用户尚未登录，请到登录页面进行登录操作",
+  "msg": "管理员尚未登录",
 }
 ```
 

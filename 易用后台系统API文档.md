@@ -86,7 +86,7 @@ password|string|管理员密码
 }
 ```
 
-3. 登出 `logout()` 前端：`/adminLogout`
+3.登出 `logout()` 前端：`/adminLogout`
 
 返回结果的数据格式
 

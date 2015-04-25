@@ -33,7 +33,7 @@
 ```
 
 #### 登录
-1.管理员登录 `login(username, password)`
+1.管理员登录 `login(username, password)` 前端：`/adminLogin`
 
 参数名称|数据类型|备注说明
 ---|---|---
@@ -63,7 +63,7 @@ password|string|管理员密码
 }
 ```
 
-2.判断是否登录 `isLogin()`
+2.判断是否登录 `isLogin()` 前端：`/adminIsLogin`
 
 返回结果的数据格式
 
@@ -86,6 +86,16 @@ password|string|管理员密码
 }
 ```
 
+3. 登出 `logout()` 前端：`/adminLogout`
+
+返回结果的数据格式
+
+```json
+{
+  "success": true,
+  "msg": "登出管理员成功",
+}
+```
 
 #### 管理产品类别
 1.获取产品类别 `getProductCategory(page = 1, size = 10)`

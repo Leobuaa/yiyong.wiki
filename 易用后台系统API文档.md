@@ -309,10 +309,11 @@ id|int|产品类别的id
 }
 ```
 
-4.更新产品版本 `updateProductVersion(categoryId, name)`
+4.更新产品版本 `updateProductVersion(id, categoryId, name)`
 
 参数名称|数据类型|备注说明
 ---|---|---
+id|int|产品版本的id
 categoryId|int|产品类别的id
 name|string|产品版本的名字
 

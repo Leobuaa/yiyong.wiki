@@ -233,18 +233,21 @@ size|int|每一页显示产品版本的数量，默认值为10
   [
     {
       "id": "1",
-      "category_id": "1",
-      "name": "U812"
+      "categoryId": "1",
+      "categoryName": "易用U8",
+      "name": "U812",
     },
     {
       "id": "2",
-      "category_id": "1",
-      "name": "U890"
+      "categoryId": "1",
+      "categoryName": "易用U8",
+      "name": "U890",
     },
     {
       "id": "3",
-      "category_id": "1",
-      "name": "U910"
+      "categoryId": "1",
+      "categoryName": "易用U8",
+      "name": "U910",
     },
     
   ],

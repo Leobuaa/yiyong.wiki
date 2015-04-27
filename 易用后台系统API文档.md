@@ -506,12 +506,12 @@ size|int|每一页显示礼品的数量，默认值为10
 }
 ```
 
-2.添加礼品 `addPresent(name, pictureUrl, description, credit)`
+2.添加礼品 `addPresent(name, picture, description, credit)`
 
 参数名称|数据类型|备注说明
 ---|---|---
 name|string|礼品的名字
-pictureUrl|string|礼品的图片地址
+picture|file|礼品的图片文件
 description|string|礼品的简介描述
 credit|int|兑换该礼品所需积分
 
@@ -557,13 +557,13 @@ id|int|礼品的id
 }
 ```
 
-4.更新礼品 `updatePresent(id, name, pictureUrl, description, credit)`
+4.更新礼品 `updatePresent(id, name, picture, description, credit)`
 
 参数名称|数据类型|备注说明
 ---|---|---
 id|int|礼品的id
 name|string|礼品的名字
-pictureUrl|string|礼品的图片地址
+picture|file|礼品的图片文件
 description|string|礼品的简介描述
 credit|int|兑换该礼品所需积分
 

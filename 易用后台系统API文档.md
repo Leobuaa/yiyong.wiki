@@ -288,7 +288,7 @@ name|string|产品版本的名字
 }
 ```
 
-3.删除产品版本 `deleteCategoryVersion(id)`
+3.删除产品版本 `deleteProductVersion(id)`
 
 参数名称|数据类型|备注说明
 ---|---|---

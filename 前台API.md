@@ -28,3 +28,16 @@
     "code": 3,
 }
 ```
+
+* `userRegister(name, company, phone, landline, birthdate, gender, password, wechatId)`
+
+参数名称|数据类型|备注说明
+---|---|---
+name|string|客户名称
+company|string|公司名称 *
+phone|string|客户手机号码 *
+landline|string|公司座机 *
+birthdate|date|客户生日, 选填
+gender|int|客户性别, 选填, 0保密, 1男, 2女
+password|string|密码 *
+wechatId|string|该用户的微信id *

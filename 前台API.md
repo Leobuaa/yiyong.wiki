@@ -60,4 +60,22 @@ wechatId|string|该用户的微信id *
     "msg": "该微信用户已经注册，并且通过审核，请不要重复注册。",
     "code": 3,
 }
+
+{
+    "success": false,
+    "msg": "该公司已经注册, 但未通过审核。",
+    "code": 4,
+}
+
+{
+    "success": false,
+    "msg": "该公司已经注册, 并且通过审核，请不要重复注册。",
+    "code": 5,
+}
+
+{
+    "success": false,
+    "msg": "注册出现错误，请再次注册。",
+    "code": 6,
+}
 ```

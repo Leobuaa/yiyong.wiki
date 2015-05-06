@@ -41,3 +41,23 @@ birthdate|date|客户生日, 选填
 gender|int|客户性别, 选填, 0保密, 1男, 2女
 password|string|密码 *
 wechatId|string|该用户的微信id *
+
+```json
+{
+    "success": true,
+    "msg": "成功提交用户信息，请耐心等待审核结果，审核结果将以手机短信的形式通知。",
+    "code": 1,
+}
+
+{
+    "success": false,
+    "msg": "该微信用户已经注册，尚未通过审核，请耐心等待。",
+    "code": 2,
+}
+
+{
+    "success": false,
+    "msg": "该微信用户已经注册，并且通过审核，请不要重复注册。",
+    "code": 3,
+}
+```

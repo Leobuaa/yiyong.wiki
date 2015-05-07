@@ -2,6 +2,7 @@
 1. 用户登录(通过已经通过审核的公司和密码进行登录, 并绑定该用户)
 1. 通过手机号修改密码(可通过已经绑定公司的用户通过手机号码去发送密码, 尚待明确)
 1. 兑换积分(通知客户经理审核，根据回复的内容来确定是否添加积分)
+1. 兑换礼品
 1. 通过wechatID判断用户的状态(是否存在, 所绑定的公司是否通过审核)
     1. 用户不存在
     1. 用户存在但是绑定的公司并未通过审核
@@ -76,6 +77,58 @@ wechatId|string|该用户的微信id *
 {
     "success": false,
     "msg": "注册出现错误，请再次注册。",
+    "code": 6,
+}
+
+{
+    "success": false,
+    "msg": "输入的数据格式有误",
+    "code": 7,
+}
+```
+
+* `userLogin(company, password, wechatId)`
+
+参数名称|数据类型|备注说明
+---|---|---
+company|string|公司名称
+password|string|密码
+wechatId|string|用户微信id
+
+```json
+{
+    "success": true,
+    "msg": "登录成功",
+    "code": 1,
+}
+
+{
+    "success": false,
+    "msg": "公司名称或密码错误，请重新输入后登录",
+    "code": 2,
+}
+
+{
+    "success": false,
+    "msg": "该公司尚未注册，请先进行注册",
+    "code": 3,
+}
+
+{
+    "success": false,
+    "msg": "该公司已经注册，还未通过审核",
+    "code": 4,
+}
+
+{
+    "success": false,
+    "msg": "该微信用户已经绑定公司，可直接登录",
+    "code": 5,
+}
+
+{
+    "success": false,
+    "msg": "输入的数据格式有误",
     "code": 6,
 }
 ```

@@ -132,3 +132,41 @@ wechatId|string|用户微信id
     "code": 6,
 }
 ```
+
+
+* `creditExchange(productCategory, productVersion, consumptionType, managerName, money)`
+
+参数名称|数据类型|备注说明
+---|---|---
+productCategory|string|产品类别
+productVersion|string|产品版本
+consumptionType|string|消费类别
+managerName|string|客户经理姓名
+money|int|消费金额
+wechatId|string|用户微信id
+
+```json
+{
+    "success": true,
+    "msg": "积分兑换记录已经提交，请耐心等待审核",
+    "code": 1,
+}
+
+{
+    "success": false,
+    "msg": "该用户或公司暂不具备兑换积分的资格",
+    "code": 2,
+}
+
+{
+    "success": false,
+    "msg": "输入的数据格式有误",
+    "code": 3,
+}
+
+{
+    "success": false,
+    "msg": "提交积分兑换记录失败，请再次提交",
+    "code": 4,
+}
+```
